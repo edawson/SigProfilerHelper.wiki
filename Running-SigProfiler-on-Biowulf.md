@@ -68,3 +68,13 @@ python sigprofilerhelper/run_sigprofiler.py -t <ID83 TSV file> -s 1 -e 2 -i 10 -
 ## Run a real sample, using an appropriate number of iterations
 python sigprofilerhelper/run_sigprofiler.py -t <ID83 TSV file> -s 1 -e 8 -i 1000 -c 16
 ```
+
+### Wrapping SigProfilerExtractor in sbatch
+```bash
+#!/bin/bash
+
+source /data/$USER/conda/etc/profile.d/conda.sh
+conda activate base
+
+python sigprofilerhelper/run_sigprofiler.py -t <ID83 TSV file> -s 1 -e 8 -i 1000 -c ${SLURM_CPUS_PER_TASK}
+```
