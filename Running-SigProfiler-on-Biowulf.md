@@ -16,7 +16,7 @@ conda clean --all --yes
 ```
 
 ### Installing SigProfiler
-```
+```bash
 pip install --user SigProfilerExtractor==1.0.3
 pip install --user SigProfilerMatrixGenerator==1.1.0
 ```
@@ -25,7 +25,7 @@ pip install --user SigProfilerMatrixGenerator==1.1.0
 SigProfilerMatrixGenerator used to have a bug that prevented indels in some MAF files from being properly counted. [presig](https://github.com/edawson/presig) solves this and provides robust classification of indels against any reference in FASTA format. presig is a python package and can be installed using pip:
 
 First, install presig's dependencies
-```
+```bash
 git clone --recursive https://github.com/edawson/presig
 cd presig
 pip install -r requirements.txt
@@ -34,29 +34,35 @@ pip install -e .
 
 ### Install SigProfilerHelper
 SigProfilerHelper is a set of wrapper scripts that allow sigprofiler to run from the command line.
-```
+```bash
 git clone --recursive https://github.com/edawson/sigprofilerhelper
 ```
 
 ### Install the sigprofiler reference genome
-```
+```bash
 python sigprofilerhelper/install_reference.py -g GRCh37
 ```
 
 ### Generate an SBS matrix
-```
+```bash
+python sigprofilerhelper/generate_matrix.py -m <MAF file>
 ```
 
 ### Generate an ID matrix with presig
-```
+```bash
+python presig/presig/presig.py -m <MAF file> -f <FASTA reference genome>
 ```
 
 ### Run SigProfilerExtractor for SBS mutations
-```
+```bash
+## Test:
+python sigprofilerhelper/run_sigprofiler.py -t sigprof_input/output/SBS/PROJECT.SBS96.all -s 1 -e 2 -i 10 -c 4
+## Run a real sample, using an appropriate number of iterations
+python sigprofilerhelper/run_sigprofiler.py -t sigprof_input/output/SBS/PROJECT.SBS96.all -s 1 -e 8 -i 1000 -c 16
 ```
 
 ### Run SigProfilerExtractor for ID mutations
-```
+```bash
 ## Test:
 python sigprofilerhelper/run_sigprofiler.py -t <ID83 TSV file> -s 1 -e 2 -i 10 -c 4
 ## Run a real sample, using an appropriate number of iterations
