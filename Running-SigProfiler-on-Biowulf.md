@@ -40,7 +40,7 @@ git clone --recursive https://github.com/edawson/sigprofilerhelper
 
 ### Install the sigprofiler reference genome
 ```bash
-python sigprofilerhelper/install_reference.py -g GRCh37
+python sigprofilerhelper/install_reference.py -r GRCh37
 ```
 
 ### Generate an SBS matrix
