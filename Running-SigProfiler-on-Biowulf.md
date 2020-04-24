@@ -18,7 +18,7 @@ conda clean --all --yes
 ### Installing SigProfiler
 ```bash
 pip install --user SigProfilerExtractor==1.0.3
-pip install --user SigProfilerMatrixGenerator==1.1.0
+pip install --user SigProfilerMatrixGenerator==1.1.5
 ```
 
 ### Install presig
