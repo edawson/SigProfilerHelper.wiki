@@ -1,0 +1,1 @@
+[SignatureAnalyzer](https://github.com/broadinstitute/getzlab-SignatureAnalyzer) is another program for NMF-based mutational signature analysis. It was compared to SigProfiler in the PCAWG project and both programs have been shown to perform similarly.
