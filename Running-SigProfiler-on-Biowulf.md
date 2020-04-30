@@ -1,4 +1,4 @@
-To run SigProfiler on biowulf, you'll need to have a local install associated with the correct python. The following walkthrough should be sufficient for getting up and running on NIH's Biowulf system.
+To run SigProfiler on biowulf, you'll need to have a local install associated with the correct python. The following walkthrough should be sufficient for getting up and running on NIH's Biowulf system. A WDL workflow is also described.
 
 ### Installing miniconda
 The default pip / conda setups on biowulf don't seem to play nicely with user installations anymore, so we're going to install our own conda locally using [the directions on the biowulf user guide](https://hpc.nih.gov/apps/python.html).
@@ -42,6 +42,30 @@ git clone --recursive https://github.com/edawson/sigprofilerhelper
 ```bash
 python sigprofilerhelper/install_reference.py -r GRCh37
 ```
+
+### installing tidysig
+[tidysig](https://github.com/edawson/tidysig) provides a unified plotting interface for SigProfiler outputs. You can install it with `devtools`, however you'll need an interactive session on biowulf to do so, as you cannot run R on the head node.
+```bash
+sinteractive
+# Once in the interactive session...
+module load R
+git clone --recursive https://github.com/edawson/tidysig
+cd tidysig
+Rscript scripts/devtools_install.R
+cd ..
+```
+
+## WDL Wrapper:
+After installing all the required packages, you can run the full analysis for both SBS and ID83 contexts using the `sigprofiler_local.wdl` wdl description. You'll need cromwell to do so, and you'll need to modify the `base_inputs.json` parameter description with the paths to your MAF, reference fasta, reference fasta index, and an analysis label.
+```
+#!/bin/bash
+module load python/3.6
+module load R
+java -jar cromwell-50.jar run -i mod_inputs.json sigprofiler_local.wdl
+```
+
+## Individual pipeline stages
+The following commands demonstrate the steps needed to produce SBS/ID signatures. These are wrapped inside a WDL script, so there's no longer a need to run them individually - the WDL can perform them all and return the results.
 
 ### Generate an SBS matrix
 ```bash
