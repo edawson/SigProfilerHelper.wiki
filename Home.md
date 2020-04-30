@@ -20,6 +20,10 @@ pip install --user SigProfilerExtractor==1.0.3
 pip install --user SigProfilerMatrixGenerator==1.1.5
 ```
 
+## SignatureAnalyzer
+The SignatureAnalyzer section of the wiki includes instructions on how to run SignatureAnalyzer, the main alternative to SigProfiler.
+
+
 ## Running SigProfiler with SigProfilerHelper
 
 ### Installing a reference genome
@@ -60,7 +64,11 @@ Running `generate_matrix.py` will generate matrices for SBS, indels, and DBS:
 python generate_matrix.py -m <MAF> -d output_dir
 ```
 
-This will produce a directory called `output_dir` (the default is `sigprofiler_input`), with three subdirectories (one each for DBS/SBS/ID).
+This will produce a directory called `output_dir` (the default is `sigprofiler_input`), with three subdirectories (one each for DBS/SBS/ID). The `-p <project>` arugment alters the name of the output files and the project title that is prepended to each sample.
 
 ### Extracting signatures
-The counts matrices can now be used to extract signatures. This can be done with the `run_sigprofiler.py` script, which takes as input the parameters for the run and the outputs of `generate_matrix.py`
+The counts matrices can now be used to extract signatures. This can be done with the `run_sigprofiler.py` script, which takes as input the parameters for the run and the outputs of `generate_matrix.py`:
+```bash
+python sigprofilerhelper/run_sigprofiler.py -t output_dir/output/SBS/PROJECT.SBS96.all -s 1 -e 2 -i 10 -c 4
+```
+The above is just a toy example - for full run instructions, please review the "Running SigProfilerHelper on Biowulf" wiki page.
